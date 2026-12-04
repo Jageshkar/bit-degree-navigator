@@ -1,0 +1,2 @@
+[functions.navigator]
+verify_jwt = false

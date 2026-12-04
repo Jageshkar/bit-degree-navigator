@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BIT Degree Navigator</title>
+<style>
+:root{font-family:Inter,'Segoe UI',Arial,sans-serif;color:#342235;background:#fff8fc;font-synthesis:none}*{box-sizing:border-box}body{margin:0;background:linear-gradient(150deg,#fff2f8 0%,#fffafd 42%,#fff 100%);min-height:100vh}header{background:linear-gradient(115deg,#fbe1ee,#fff6fa 72%,#fae2f1);border-bottom:1px solid #efd1e0;padding:27px max(22px,calc((100vw - 1180px)/2))}header small{letter-spacing:2px;color:#9c4277;font-weight:800;font-size:11px}header h1{margin:7px 0 5px;font-size:32px;letter-spacing:-.8px;color:#582746}header p{margin:0;color:#805a72;font-size:14px}main{max-width:1180px;margin:auto;padding:25px 22px 55px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.tile,.section{background:rgba(255,255,255,.94);border:1px solid #efd9e5;border-radius:14px;box-shadow:0 6px 24px rgba(120,49,89,.045)}.tile{padding:19px 20px;border-top:3px solid #e9a7c9}.tile span{font-size:13px;color:#8b6980}.tile strong{font-size:30px;display:block;margin-top:7px;color:#672a50;letter-spacing:-1px}.section{margin-top:19px;padding:23px 25px}h2{margin:0 0 16px;font-size:20px;color:#52233e}h3{font-size:16px;margin:25px 0 10px;color:#7e315e}.row{display:flex;gap:11px;flex-wrap:wrap;align-items:center}input,button{font:inherit}input[type=text]{background:#fff;border:1px solid #e8bfd4;border-radius:9px;padding:12px 14px;color:#392337;min-width:260px;outline:none}input[type=text]:focus{border-color:#c96899;box-shadow:0 0 0 3px #f9e4f0}input[type=file]{font-size:13px;color:#77546c;max-width:100%}button,.download{border:0;border-radius:9px;background:#b84e86;color:white;padding:12px 18px;font-weight:750;cursor:pointer;text-decoration:none;display:inline-block;transition:background .15s}button:hover,.download:hover{background:#963969}.download{background:#f8e2ef;color:#803b64;border:1px solid #efc9dd}.download:hover{color:white}button:focus-visible,.download:focus-visible{outline:3px solid #ea9dc8;outline-offset:2px}.muted{color:#82677a;font-size:14px;line-height:1.6}.good{color:#22745a!important}.warn{color:#986016!important}.bad{color:#b4425d!important}.badge{display:inline-block;padding:8px 12px;background:#fbebf4;border:1px solid #ebc6da;color:#874066;border-radius:50px;font-weight:750;font-size:13px}.badge.good{background:#e6f7ef;border-color:#c5e6d8}.metric{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:17px 0}.metric>div{border:1px solid #f0dae6;background:#fffafd;border-radius:10px;padding:14px 16px}.metric b{font-size:23px;display:block;margin-top:5px;color:#5c2b4b}.metric .muted{font-size:12px}.note{background:#fff1f8;border-left:4px solid #cf6d9e;padding:16px 18px;border-radius:0 10px 10px 0;line-height:1.65;color:#58374c}.note.good{background:#f0faf5;border-color:#5cb392}.note.warn{background:#fff8e9;border-color:#d6a554}.summary{margin-top:18px}.summary h3{margin:0 0 8px;color:#753251}.summary p{margin:0 0 9px}.summary strong{color:#512743}.summary .subtle{font-size:13px;color:#7b6071}.tablewrap{overflow:auto;border:1px solid #f0dbe7;border-radius:10px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:12px 13px;text-align:left;border-bottom:1px solid #f3e4ed;vertical-align:top}th{background:#fceaf3;color:#743354;white-space:nowrap;font-weight:750}tbody tr:nth-child(even){background:#fffafd}tbody tr:last-child td{border-bottom:0}td{color:#5d4455}.pill{display:inline-block;padding:4px 9px;border-radius:16px;background:#f7e3ee;color:#88446b;font-weight:650;font-size:12px}.pill.urgent{background:#fce4e9;color:#a13f56}.pill.pending{background:#fff0d6;color:#96620c}.pill.exempt{background:#eff0f4;color:#647082}.pill.done{background:#eaf8f0;color:#287355}.pill.optional{background:#f3eafe;color:#6d5390}details{margin-top:22px;border-top:1px solid #f2deeb;padding-top:15px}summary{cursor:pointer;font-weight:750;color:#7f3763}#message,#searchMessage{min-height:20px}.foot{margin-top:26px;font-size:12px;line-height:1.6;color:#8b7082}#result{display:none}.hint{margin-top:10px}.planinfo{margin-top:10px} .empty{padding:14px 0;color:#786879} @media(max-width:850px){.metric{grid-template-columns:repeat(2,1fr)}}@media(max-width:720px){.grid{grid-template-columns:repeat(2,1fr)}.section{padding:18px}header h1{font-size:27px}input[type=text]{min-width:0;flex:1}}@media(max-width:450px){.grid{gap:8px}.tile{padding:12px}.tile strong{font-size:24px}.metric{gap:8px}.metric>div{padding:10px}.metric b{font-size:19px}}
+.pending-box{border:2px solid #e5abc9;border-radius:14px;background:#fff4fa;padding:20px;margin:18px 0}.pending-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.pending-field{display:flex;flex-direction:column;gap:7px;font-size:14px;font-weight:700}.pending-field select{border:1px solid #dba2c1;border-radius:9px;background:white;padding:11px;font:inherit;color:#45263d}.pending-box h3{margin:0 0 8px}.pending-box p{line-height:1.55}#loginSection{max-width:480px;margin:52px auto;padding:28px;background:white;border-radius:14px;border:1px solid #efd9e5;box-shadow:0 6px 24px rgba(120,49,89,.06)}#loginSection input{width:100%;margin-bottom:12px}#appMain{display:none}.accountrow{display:flex;gap:12px;justify-content:flex-end;align-items:center;margin-bottom:12px}.accountrow span{font-size:13px;color:#805a72}
+
+/* v0.7 — light pink × black visual system; styles only, no application logic changes */
+:root{color:#20171f;background:#fff8fb;--ink:#1b151b;--ink-soft:#45313e;--pink:#ea72aa;--pink-strong:#ba3d79;--pink-pale:#fff1f8;--line:#efd9e4}
+body{color:var(--ink);background:radial-gradient(ellipse 56% 34% at 7% 0%,#ffdcecff 0%,transparent 75%),radial-gradient(ellipse 47% 32% at 98% 38%,#ffe9f4 0%,transparent 75%),linear-gradient(150deg,#fff1f8 0%,#fffafd 50%,#fff 100%);background-attachment:fixed}
+header{position:relative;overflow:hidden;background:linear-gradient(112deg,#1b151b 0%,#342331 40%,#763d5f 73%,#ffd6e9 100%);border-bottom:4px solid #e77ba9;box-shadow:0 8px 30px rgba(32,18,29,.15);padding-top:34px;padding-bottom:35px}
+header:after{content:'';pointer-events:none;position:absolute;inset:auto -80px -190px auto;width:430px;height:430px;border:1px solid rgba(255,225,239,.23);border-radius:50%;box-shadow:0 0 0 42px rgba(255,225,239,.045),0 0 0 90px rgba(255,225,239,.045)}
+header small{color:#ffc9e2;letter-spacing:2.3px}header h1{color:#fff;font-size:clamp(30px,3.4vw,40px);font-weight:850;letter-spacing:-1.2px}header p{color:#ffe1ee;font-size:14px}
+main{padding-top:27px}
+.tile,.section{background:rgba(255,255,255,.97);border:1px solid #efdce6;box-shadow:0 9px 28px rgba(35,17,28,.055),0 1px 3px rgba(35,17,28,.025);border-radius:16px}
+.tile{position:relative;padding:19px 20px;border-top:none;overflow:hidden}.tile:before{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#211820,#e17cab 80%,#fbd2e4)}
+.tile span{color:#62515c;font-weight:600}.tile strong{color:#20151e;font-weight:850}.tile:nth-child(3){background:linear-gradient(145deg,#fff,#ffe9f3)}
+.section{border-top:1px solid #f5e0eb;margin-top:21px;padding:26px 27px}h2{color:#211820;font-weight:800;letter-spacing:-.45px}h2:before{content:'';display:inline-block;width:5px;height:20px;border-radius:4px;margin-right:11px;vertical-align:-3px;background:linear-gradient(180deg,#1b151b,#ed89b6)}
+h3,.summary h3{color:#241a22;font-weight:800}.muted,.foot{color:#65535e}.section b{color:#1d161c}
+input[type=text],.pending-field select{background:#fff;border:1px solid #ddc5d3;color:#20171e;box-shadow:0 2px 8px rgba(28,17,23,.025)}
+input[type=text]:focus,.pending-field select:focus{border-color:#b73a78;outline:none;box-shadow:0 0 0 4px rgba(224,116,171,.18)}
+button{background:linear-gradient(120deg,#21171f 0%,#36242f 48%,#9a446e 100%);color:#fff;border:1px solid #241820;box-shadow:0 4px 11px rgba(37,20,29,.13)}button:hover{background:linear-gradient(120deg,#3a2433,#ac4679);transform:translateY(-1px)}button:active{transform:translateY(0)}
+.download{background:linear-gradient(120deg,#ffebf4,#ffe0ef);color:#251a22;border:1px solid #e9abc9;box-shadow:none}.download:hover{background:#1d171c;color:white;border-color:#1d171c}
+button:focus-visible,.download:focus-visible{outline:3px solid #e777af;outline-offset:3px}
+.badge{background:linear-gradient(120deg,#fff0f6,#fbe1ec);color:#60233f;border:1px solid #efb8d3}.badge.good{background:#eaf7f0;color:#245d47;border-color:#bedfcc}
+.metric>div{background:linear-gradient(155deg,#fff,#fff3f9);border:1px solid #f0dbe6;box-shadow:inset 0 1px 0 #fff}.metric b{color:#251822;font-weight:850}
+.note{color:#281c25;background:linear-gradient(105deg,#fff0f7,#ffe7f3 66%,#fff8fc);border-left:5px solid #bb477d}.note strong,.summary strong{color:#20161e}
+.note.warn{background:linear-gradient(110deg,#fff6ee,#fffaf6);border-left-color:#c98b40;color:#583d24}.note.good{background:#eff9f3;border-left-color:#46976b;color:#24573e}
+.summary{border-radius:0 12px 12px 0}.summary .subtle{color:#62505b}
+.tablewrap{border:1px solid #eed7e4;border-radius:12px;box-shadow:0 3px 11px rgba(27,15,22,.025)}
+th{background:linear-gradient(110deg,#211820,#392734);color:#fff;font-size:12px;letter-spacing:.3px;border-bottom:0}td{color:#392c35;border-bottom:1px solid #f1e6ed}tbody tr:nth-child(even){background:#fff4fa}tbody tr:hover{background:#ffeaf4}table b{color:#251923}
+.pill{background:#fae3ef;color:#692a4d}.pill.urgent{background:#fce5ec;color:#8c284b}.pill.pending{background:#fff1d9;color:#784d09}.pill.exempt{background:#f0eef2;color:#5d5861}.pill.done{background:#e7f5ed;color:#236346}.pill.optional{background:#f3e8fa;color:#634379}
+details{border-top-color:#e9d6e2}summary{color:#272029}summary:hover{color:#a83b73}
+.pending-box{background:linear-gradient(145deg,#fff4fa,#ffe9f4);border:1px solid #eab7d0;box-shadow:inset 0 0 0 1px #fff}.pending-box h3{color:#251920}.pending-field{color:#31212d}
+#loginSection{border-color:#eed7e4;box-shadow:0 14px 42px rgba(30,16,24,.08)}
+::selection{background:#f4abd0;color:#1e171c}
+@media(max-width:720px){header{padding-top:25px;padding-bottom:27px}.section{padding:20px}.tile{padding:14px}}
+
+/* v0.8: level award indicators and interactive grade scenarios */
+.lgpa-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}
+.lgpa-card{border:1px solid #e6c4d6;border-radius:13px;padding:15px 16px;background:linear-gradient(125deg,#fff,#fff0f7);}
+.lgpa-card strong{font-size:24px;color:#171117;display:block;margin:7px 0}.lgpa-card span{font-size:13px;color:#624d5b}
+.awards{display:flex;flex-wrap:wrap;gap:10px;margin:13px 0 19px}
+.award{padding:11px 15px;border-radius:11px;border:1px solid #e6ccda;background:#fff5fa;color:#322431;font-size:13px;font-weight:750}
+.award.yes{border-color:#9ad0ac;background:#e9f8ee;color:#205d38}
+.scenario-box{border:1px solid #e8bad0;border-radius:13px;background:linear-gradient(120deg,#fff5fa,#ffe8f3 70%,#fff9fc);padding:19px;margin-top:17px}
+.scenario-box h3{margin:0 0 9px}.scenario-controls{display:flex;flex-wrap:wrap;align-items:end;gap:11px;margin-top:12px}
+.scenario-controls label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700}
+.scenario-controls select{background:white;border:1px solid #d9afc7;border-radius:9px;padding:11px;color:#20171e;min-width:150px;font:inherit}
+#scenarioOutput{margin-top:13px}#scenarioOutput table{background:white}
+
+.award-planner-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:17px 0}
+.award-planner{border:1px solid #ecc5d7;background:linear-gradient(145deg,#fff,#fff0f7 72%,#fce5f0);padding:17px;border-radius:13px;box-shadow:0 6px 20px rgba(70,16,48,.05)}
+.award-planner h4{margin:0 0 7px;color:#21141d;font-size:17px}.award-planner p{font-size:13px;line-height:1.55}
+.award-planner .plan-badge{display:inline-block;font-weight:750;font-size:12px;padding:5px 10px;border-radius:30px;background:#202024;color:#fff;margin:6px 0}
+.award-planner .plan-badge.met{background:#26654d}.award-planner .plan-badge.possible{background:#903f66}
+.award-planner table{font-size:12px}.award-planner th,.award-planner td{padding:8px 6px}
+.award-planner .plan-meta{border-top:1px solid #e9c8d9;padding-top:10px;font-weight:700}
+@media(max-width:1050px){.award-planner-grid{grid-template-columns:1fr}}@media(max-width:720px){.lgpa-grid{grid-template-columns:1fr}}
+
+/* v1.0: inline multi-module scenarios */
+.scenario-toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.scenario-count{padding:8px 13px;border:1px solid #ddb8cc;background:white;border-radius:20px;color:#32202e;font-weight:750;font-size:13px}
+.whatif-select{width:122px;max-width:100%;padding:9px 10px;background:#fff;border:1px solid #d8aec3;border-radius:9px;color:#211620;font-size:13px;font-weight:650}
+.whatif-select:focus-visible{outline:3px solid #efa0c8;outline-offset:2px}
+.whatif-select:disabled{background:#f1eef0;color:#8d7c86;border-color:#e5dce1}
+tr.whatif-chosen{background:linear-gradient(90deg,#ffe1f0,#fff5fa) !important}
+#scenarioBox{margin-top:16px}#scenarioOutput{margin-top:18px}
+#scenarioOutput .scenario-results{background:#fff;border:1px solid #e5bdd0;padding:12px 15px;border-radius:10px}
+#scenarioOutput .changed-value{font-weight:800;color:#9b2b67}
+#scenarioOutput .scenario-choices{line-height:1.8}
+@media(max-width:650px){.scenario-toolbar button{width:100%}}
+</style><script src="./config.js"></script></head><body>
+<header><small>UNIVERSITY OF MORATUWA · CODL · ADVISORY PROTOTYPE</small><h1>BIT Degree Navigator</h1><p>See where a student stands — and the next steps towards degree completion.</p></header>
+
+<main id="appMain" style="display:block"><div class="note warn" role="alert"><strong>Public demonstration only.</strong> This no-login version is not safe for genuine student records. Anyone who can reach the backend may access, replace, or export uploaded records. Use fabricated sample data only.</div>
+<div class="grid"><div class="tile"><span>Students</span><strong id="countStudents">—</strong></div><div class="tile"><span>Module columns</span><strong id="countModules">—</strong></div><div class="tile"><span>Thresholds met</span><strong id="countEligible">—</strong></div><div class="tile"><span>Need further progress</span><strong id="countPending">—</strong></div></div>
+<section class="section"><h2>1. Import academic results</h2><p class="muted">Upload an <b>.xlsx</b> workbook. Row 1 contains registration number and module codes; row 2 contains credits; student grades start after the Credits row and optional Type and Fee rows. C = compulsory and E = elective. <b>Pending</b> results are supported. Importing replaces the existing dataset. Academic records are stored in Supabase. PUBLIC DEMO: do not upload actual student records.</p><div class="row"><input id="file" type="file" accept=".xlsx"><button id="upload">Import workbook</button><button class="download" id="exportCsv" type="button">Export eligible list</button></div><p id="message" class="muted" aria-live="polite"></p></section>
+<section class="section"><h2>2. Find a student</h2><div class="row"><input id="registration" type="text" placeholder="e.g. E2041001" autocomplete="off"><button id="search">View degree progress</button></div><p id="searchMessage" class="muted" aria-live="polite"></p></section>
+<section class="section" id="pendingPrompt" style="display:none"><div class="pending-box"><h3>Pending results — enter the previous result</h3><p class="muted">Before preparing a provisional completion plan, choose the <b>previous recorded grade</b> for each pending module. Use <b>No previous result (—)</b> when this is the first attempt. These selections are used for this prediction only and are <b>not saved</b> to Supabase. The pending result remains pending until officially published.</p><div id="pendingFields" class="pending-grid"></div><p id="pendingError" class="bad" aria-live="polite"></p><button id="predict" type="button">Generate provisional prediction</button></div></section>
+<section class="section" id="result"><h2 id="studentTitle"></h2><div id="status" class="badge"></div>
+<div class="metric"><div><span class="muted">Earned credits</span><b id="creditValue"></b></div><div><span class="muted">Current GPA</span><b id="gpaValue"></b></div><div><span class="muted">Additional credits needed</span><b id="creditGap"></b></div><div><span class="muted">Required GPA</span><b>≥ 2.00</b></div></div>
+<p id="compulsoryText" class="muted"></p><h3>Level GPAs (LGPAs)</h3><div id="lgpaCards" class="lgpa-grid"></div>
+<div id="awardStatuses" class="awards"></div>
+<p class="muted">Diploma: every Level 1 module completed or exempted, and Level 1 LGPA ≥ 2.00. Higher Diploma: Diploma eligible, every Level 2 module completed or exempted, and Level 2 LGPA ≥ 2.00. Degree: ≥ 100 earned credits, overall GPA ≥ 2.00, and all compulsory modules satisfied. All graded modules in each level contribute to that level's LGPA.</p>
+<section class="award-planners"><h3>Qualification-focused completion plans</h3>
+<p class="muted">Separate best-case action plans for the Diploma, Higher Diploma and Degree. Every Level 1 module is required for the Diploma; every Level 1 and Level 2 module is required for the Higher Diploma. The Degree requires all compulsory modules, 100 earned credits and a GPA of at least 2.00. Grades marked Pending remain unconfirmed.</p>
+<div id="awardPlanCards" class="award-planner-grid"></div></section>
+<div id="pendingPrediction" class="note warn" style="display:none"></div>
+<div class="note summary" role="status" aria-live="polite"><h3>Degree completion guidance</h3><p id="solution"></p><div id="solutionDetail" class="subtle"></div></div>
+<h3>Recommended subjects and actions</h3><p class="muted" id="actionCaption"></p><p class="muted">Choose a <b>What-if grade</b> for multiple modules, then use <b>Calculate combined impact</b> below the table.</p><div class="tablewrap"><table><thead><tr><th>Module</th><th>Type</th><th>Credits</th><th>Current grade</th><th>What to do</th><th>Priority</th><th>What-if grade</th></tr></thead><tbody id="actionBody"></tbody></table></div>
+<div id="plan"></div>
+<div class="scenario-box" id="scenarioBox" style="display:none">
+<h3>Compare multiple what-if grades</h3>
+<p class="muted">Use the <b>What-if grade</b> dropdown next to each module in the table above or in the full module audit below. Choose grades for several modules and calculate their <b>combined effect</b> on credits, overall GPA, LGPAs and Diploma / Higher Diploma / Degree eligibility. Choices are only a simulation and are never saved.</p>
+<div class="scenario-toolbar"><span id="scenarioCount" class="scenario-count" aria-live="polite">0 modules selected</span><button type="button" id="runScenario">Calculate combined impact</button><button type="button" class="download" id="clearScenario">Clear all choices</button></div>
+<p id="scenarioError" class="bad" role="alert" aria-live="polite"></p><div id="scenarioOutput" aria-live="polite"></div>
+</div>
+
+<details><summary>View full module audit (all subjects + what-if grades)</summary><p class="muted" id="counts"></p><div class="tablewrap"><table><thead><tr><th>Module</th><th>Type</th><th>Credits</th><th>Grade</th><th>Credits earned</th><th>Status</th><th>Guidance</th><th>What-if grade</th></tr></thead><tbody id="moduleBody"></tbody></table></div></details>
+</section><p class="foot">Advisory only. Meeting the configured thresholds (at least 100 earned credits and GPA ≥ 2.00) is not an official graduation decision. Compulsory (C) modules are mandatory; electives (E) supply remaining credits. Other programme requirements and equivalencies are not verified. Suggested target grades are theoretical, not guaranteed.</p></main>
+<script type="module">
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const cfg=window.NAVIGATOR_CONFIG||{};
+const configured=cfg.SUPABASE_URL?.startsWith('https://')&&!cfg.SUPABASE_URL.includes('YOUR-')&&cfg.SUPABASE_PUBLISHABLE_KEY&&!cfg.SUPABASE_PUBLISHABLE_KEY.includes('YOUR-');
+
+async function get(path,opts={}){
+  if(!configured)throw Error('Configure docs/config.js with your Supabase URL and publishable key.');
+  const headers={apikey:cfg.SUPABASE_PUBLISHABLE_KEY,...(opts.headers||{})};
+  const r=await fetch(`${cfg.SUPABASE_URL}/functions/v1/navigator/${path}`,{...opts,headers});
+  const d=await r.json().catch(()=>({detail:'Unexpected server response'}));
+  if(!r.ok)throw Error(d.detail||`Request failed (${r.status})`);
+  return d;
+}
+async function refresh(){try{const s=await get('summary');$('countStudents').textContent=s.students;$('countModules').textContent=s.modules;$('countEligible').textContent=s.eligible;$('countPending').textContent=s.students-s.eligible}catch(e){$('message').textContent=e.message}}
+$('upload').onclick=async()=>{const f=$('file').files[0];if(!f){$('message').textContent='Select an .xlsx file first.';return}const fd=new FormData();fd.append('file',f);$('message').textContent='Importing…';try{const d=await get('upload',{method:'POST',body:fd});$('message').textContent=`Imported ${d.students} students and ${d.modules} modules. The previous dataset was replaced.`;$('result').style.display='none';$('pendingPrompt').style.display='none';await refresh()}catch(e){$('message').textContent=e.message}};
+$('exportCsv').onclick=async()=>{
+  try{
+    const r=await fetch(`${cfg.SUPABASE_URL}/functions/v1/navigator/eligible.csv`,{headers:{apikey:cfg.SUPABASE_PUBLISHABLE_KEY}});
+    if(!r.ok){const e=await r.json();throw Error(e.detail||'Export failed');}
+    const blob=await r.blob(),link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='bit_eligible_students.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  }catch(e){$('message').textContent=e.message;}
+};
+if(configured)refresh();else $('message').textContent='Supabase configuration is missing.';
+let currentRegistration='';
+let currentPreviousGrades={};
+let lastReport=null;
+let scenarioChoices={};
+$('search').onclick=search;$('registration').addEventListener('keydown',e=>{if(e.key==='Enter')search()});
+const previousChoices=['-','T','X','F','I','D','C-','C','C+','B-','B','B+','A-','A','A+'];
+async function search(){const id=$('registration').value.trim().toUpperCase();if(!id)return;currentRegistration=id;currentPreviousGrades={};lastReport=null;scenarioChoices={};
+ $('searchMessage').textContent='';$('result').style.display='none';$('pendingPrompt').style.display='none';
+ try{const d=await get('students/'+encodeURIComponent(id));
+  if(d.pending_count){$('pendingFields').innerHTML=d.modules.filter(m=>m.grade==='PENDING').map(m=>`<label class="pending-field">${esc(m.code)} (${m.type==='E'?'Elective':'Compulsory'}, ${m.credits} credits)<select data-code="${esc(m.code)}"><option value="" selected disabled>Choose previous grade…</option>${previousChoices.map(g=>`<option value="${esc(g)}">${g==='-'?'No previous result (—)':esc(g)}</option>`).join('')}</select></label>`).join('');
+   $('pendingError').textContent='';$('pendingPrompt').style.display='block';$('pendingPrompt').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }else render(d);
+ }catch(e){$('result').style.display='none';$('searchMessage').textContent=e.message}}
+$('predict').onclick=async()=>{
+ const selects=[...$('pendingFields').querySelectorAll('select')];
+ if(selects.some(el=>!el.value)){$('pendingError').textContent='Select a previous result for every pending module.';return;}
+ const previous_grades=Object.fromEntries(selects.map(el=>[el.dataset.code,el.value]));
+ currentPreviousGrades=previous_grades;
+ $('pendingError').textContent='Calculating provisional scenario…';
+ try{const d=await get('students/'+encodeURIComponent(currentRegistration),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({previous_grades})});
+  $('pendingError').textContent='';render(d);$('result').scrollIntoView({behavior:'smooth',block:'start'});
+ }catch(e){$('pendingError').textContent=e.message;}
+};
+const noun=(n,sing,pl)=>`${n} ${n===1?sing:pl}`;
+function classify(m,selected){if(selected)return ['Recommended','urgent'];if(m.grade==='PENDING')return m.type==='C'?['Compulsory · pending','pending']:['Await result','pending'];if(m.grade==='T'||m.grade==='F')return m.type==='C'?['Required','urgent']:['Credit opportunity','pending'];if(m.grade==='-')return m.type==='C'?['Required','urgent']:['If needed','pending'];if(['C-','D','I'].includes(m.grade))return ['GPA option','optional'];if(m.grade==='X')return ['Exempt','exempt'];return ['Complete','done']}
+function buildSolution(d){const g=d.gpa,short=d.credit_gap>0,low=g===null||g<2,p=d.recommended_plan,pend=d.pending_count;
+ let line='';if(d.academic_thresholds_met){line=`The student currently meets the configured requirements with ${d.earned_credits} earned credits and a GPA of ${g.toFixed(4)}. No further modules are needed for these requirements.`}
+ else if(g===null){line=`The student has ${d.earned_credits} earned credits and ${noun(d.credit_gap,'additional credit','additional credits')} to earn. A GPA cannot yet be calculated because there are no included graded credits.`}
+ else if(short&&low){line=`The student needs ${noun(d.credit_gap,'more credit','more credits')} and must raise the GPA from ${g.toFixed(4)} to at least 2.00.`}
+ else if(short){line=`The GPA requirement is met (${g.toFixed(4)}), but the student still needs ${noun(d.credit_gap,'more credit','more credits')} to reach 100.`}
+ else{line=`The credit requirement is met (${d.earned_credits} credits), but the GPA must increase from ${g.toFixed(4)} to at least 2.00.`}
+ if(!d.academic_thresholds_met){if(p){const names=p.modules.map(m=>m.code);line+=` Suggested route: ${names.join(', ')} (${noun(names.length,'module','modules')}).`;}else{line+=' No qualifying combination was found under the current best-case assumptions; review the available module options.'}}
+ if(d.compulsory_remaining>0)line+=` ${noun(d.compulsory_remaining,'compulsory module remains','compulsory modules remain')} unsatisfied.`;
+ line+=` Diploma: ${d.diploma_eligible?'eligible':'not yet eligible'} (Level 1 LGPA ${d.levels[0].lgpa===null?'N/A':d.levels[0].lgpa.toFixed(4)}). Higher Diploma: ${d.higher_diploma_eligible?'eligible':'not yet eligible'} (Level 2 LGPA ${d.levels[1].lgpa===null?'N/A':d.levels[1].lgpa.toFixed(4)}).`;
+ let extra=pend?`${noun(pend,'module has','modules have')} pending results. These results are excluded until released; this assessment may change.`:'Results and guidance are based on the uploaded dataset.';
+ if(p)extra+=' The suggested route assumes A+ for T or unattempted modules and at most C for repeats; it is not a guaranteed outcome.';
+ return {line,extra};}
+function render(d){lastReport=d;$('result').style.display='block';$('studentTitle').textContent='Student '+d.registration;$('status').textContent=d.academic_thresholds_met?(d.pending_count?'◷ Provisional requirements met — pending results':'✓ Academic requirements met'):'◷ Further academic progress needed';$('status').className='badge '+(d.academic_thresholds_met?'good':'warn');$('creditValue').textContent=d.earned_credits+' / '+d.minimum_credits;$('gpaValue').textContent=d.gpa===null?'N/A':d.gpa.toFixed(4);$('creditGap').textContent=d.credit_gap;
+ $('compulsoryText').textContent=`Compulsory requirements satisfied: ${d.compulsory_completed} / ${d.compulsory_total}. ${d.compulsory_remaining} still outstanding. (X counts as exempted, but grants no credits.)`;
+ $('lgpaCards').innerHTML=(d.levels||[]).map(l=>`<div class="lgpa-card"><span>Level ${l.level} · ${l.completed}/${l.total} modules satisfied</span><strong>${fmt(l.lgpa)}</strong><span>${l.earned_credits} credits earned · ${l.outstanding.length} outstanding</span></div>`).join('');
+ $('awardStatuses').innerHTML=`<span class="award ${d.diploma_eligible?'yes':''}">${d.diploma_eligible?'✓':'○'} Diploma ${d.diploma_eligible?'eligible':'not yet eligible'}</span><span class="award ${d.higher_diploma_eligible?'yes':''}">${d.higher_diploma_eligible?'✓':'○'} Higher Diploma ${d.higher_diploma_eligible?'eligible':'not yet eligible'}</span><span class="award ${d.academic_thresholds_met?'yes':''}">${d.academic_thresholds_met?'✓':'○'} Degree ${d.academic_thresholds_met?'requirements met':'requirements outstanding'}</span>`;
+ setupScenario(d);
+ renderAwardPlans(d);
+
+ const pp=d.pending_projection;
+ $('pendingPrediction').style.display=d.pending_count?'block':'none';
+ if(d.pending_count){$('pendingPrediction').textContent=`PROVISIONAL — ${d.pending_count} result(s) still pending. With the selected previous results, the current baseline is ${d.earned_credits} credits and ${d.gpa===null?'no GPA':d.gpa.toFixed(4)+' GPA'}. If every pending attempt reached its permitted best-case grade, the result could be ${pp.credits} credits and ${pp.gpa===null?'N/A':pp.gpa.toFixed(4)} GPA, with ${pp.compulsory_remaining} compulsory modules remaining. ${pp.note}`;}
+ const sol=buildSolution(d);$('solution').textContent=sol.line;$('solutionDetail').textContent=sol.extra;
+ const selected=new Map((d.recommended_plan?.modules||[]).map(m=>[m.code,m]));
+ // First show the suggested route, then other modules that may need attention. Completed and exempt modules stay in the full audit.
+ const actionable=d.modules.filter(m=>selected.has(m.code)||['PENDING','T','F','-','C-','D','I'].includes(m.grade));
+ actionable.sort((a,b)=>Number(b.type==='C'&&!b.compulsory_satisfied)-Number(a.type==='C'&&!a.compulsory_satisfied)||Number(selected.has(b.code))-Number(selected.has(a.code))||a.code.localeCompare(b.code));
+ $('actionCaption').textContent=d.academic_thresholds_met?'The academic thresholds are already met. Other entries are shown for awareness; no further action is required for these thresholds.':'Outstanding compulsory modules appear first and must be completed (or exempted). Electives are suggested only when needed for credits; pending results must be confirmed.';
+ $('actionBody').innerHTML=actionable.length?actionable.map(m=>{const sel=selected.get(m.code),[label,kind]=classify(m,!!sel);let action=sel?`${m.grade==='T'?'Sit examination':m.grade==='-'?'Register and complete':'Repeat module'}; assumed target ${sel.assumed_grade} for the proposed scenario.`:m.instruction;if(d.academic_thresholds_met&&m.grade!=='PENDING')action='No action needed under the current provisional requirements. '+m.instruction;return `<tr><td><b>${esc(m.code)}</b></td><td>${m.type==='E'?'Elective':'Compulsory'}</td><td>${m.credits}</td><td>${esc(m.grade==='PENDING'?'Pending (prior: '+(m.previous_grade||'not chosen')+')':m.grade)}</td><td>${esc(action)}</td><td><span class="pill ${kind}">${label}</span></td><td>${scenarioSelect(m)}</td></tr>`}).join(''):'<tr><td colspan="7">No modules need attention in the uploaded data.</td></tr>';
+ $('counts').textContent=`${d.pending_count} pending · ${d.t_count} T · ${d.exempt_count} exempted (X) · ${d.no_result_count} no result · ${d.repeatable_count} below C.`;
+ $('moduleBody').innerHTML=d.modules.map(m=>`<tr><td>${esc(m.code)}</td><td>${m.type==='E'?'Elective':'Compulsory'}</td><td>${m.credits}</td><td>${esc(m.grade==='PENDING'?'Pending (prior: '+(m.previous_grade||'not chosen')+')':m.grade)}</td><td>${m.earned_credits}</td><td>${esc(m.status)}</td><td>${esc(m.instruction)}</td><td>${scenarioSelect(m)}</td></tr>`).join('');
+ const p=d.recommended_plan;
+ $('plan').innerHTML=d.academic_thresholds_met?'':p?`<h3>Projected outcome of suggested route</h3><p class="note planinfo">If the assumed grades are achieved, earned credits would be <b>${p.projected_credits}</b> and the projected GPA would be <b>${p.projected_gpa===null?'N/A':p.projected_gpa.toFixed(4)}</b>. ${p.modules.some(m=>m.listed_fee!==null)?`Known listed module fees: <b>LKR ${p.listed_fees_sum.toLocaleString()}</b> (not an official payment quotation).`:'No module fee data was supplied.'}</p>`:'<p class="note warn planinfo">No theoretical completion plan currently satisfies all requirements. Review the curriculum and available results.</p>';
+}
+
+function renderAwardPlans(d){
+ const data=d.award_plans||{};
+ const awards=[['diploma','Diploma',0],['higher_diploma','Higher Diploma',1],['degree','Degree',-1]];
+ $('awardPlanCards').innerHTML=awards.map(([key,title,level])=>{
+   const p=data[key];if(!p)return `<article class="award-planner"><h4>${title}</h4><p>Plan unavailable — update the Supabase backend.</p></article>`;
+   const badge=p.eligible_now?'met':p.feasible?'possible':'';
+   const steps=p.modules.length?`<div class="tablewrap"><table><thead><tr><th>Module</th><th>Grade → Target</th><th>Action</th></tr></thead><tbody>`+p.modules.map(m=>
+      `<tr><td><b>${esc(m.code)}</b><br><small>${m.type==='C'?'Compulsory':'Elective'}</small></td><td>${esc(m.current_grade)} → ${esc(m.target_grade)}</td><td>${esc(m.action)}</td></tr>`
+   ).join('')+'</tbody></table></div>':`<p class="muted">${p.eligible_now?'No further action required under the configured criteria.':'No feasible subject combination under the grade limits.'}</p>`;
+   const status=p.eligible_now?'Already eligible':p.feasible?'Theoretical route':'No qualifying route';
+   const gpaLabel=level===-1?'Projected overall GPA':`Projected Level ${level+1} LGPA`;
+   const value=level===-1?p.projected_gpa:p.projected_lgpas[level];
+   return `<article class="award-planner"><h4>${title}</h4><span class="plan-badge ${badge}">${status}</span><p>${esc(p.message)}</p>${steps}
+     <p class="plan-meta">Projected earned credits: ${p.projected_credits}<br>${gpaLabel}: ${fmt(value)}${p.pending_count?`<br>${p.pending_count} pending result(s) assumed`:''}</p>
+     <p class="muted">${esc(p.assumptions)}</p></article>`;
+ }).join('');
+}
+
+const fmt=x=>x===null||x===undefined?'N/A':Number(x).toFixed(4);
+const gradeOrder=['F','I','D','C-','C','C+','B-','B','B+','A-','A','A+'];
+function potentialGrades(m){
+ const grade=m.effective_grade;
+ if(m.grade==='PENDING'&&m.previous_grade===null)return [];
+ if(grade==='X')return [];
+ if(['C-','D','I','F'].includes(grade))return gradeOrder.slice(gradeOrder.indexOf(grade),5);
+ if(['T','-'].includes(grade))return gradeOrder;
+ return [];
+}
+function scenarioSelect(m){
+ const options=potentialGrades(m);
+ if(!options.length)return '<span class="muted">—</span>';
+ const chosen=scenarioChoices[m.code]||'';
+ return `<select class="whatif-select" data-scenario-module="${esc(m.code)}" aria-label="What-if grade for ${esc(m.code)}"><option value="">No change</option>${options.map(g=>`<option value="${esc(g)}" ${g===chosen?'selected':''}>${esc(g)}</option>`).join('')}</select>`;
+}
+function updateScenarioCount(){
+ const count=Object.keys(scenarioChoices).length;
+ $('scenarioCount').textContent=`${count} ${count===1?'module':'modules'} selected`;
+}
+function setupScenario(d){
+ $('scenarioBox').style.display='block';
+ $('scenarioOutput').innerHTML='';$('scenarioError').textContent='';
+ scenarioChoices={};updateScenarioCount();
+}
+// Both the recommendations table and the full audit contain matching grade controls.
+// Synchronize controls across tables so the user can build one combined scenario.
+$('result').addEventListener('change',e=>{
+ const control=e.target.closest('select[data-scenario-module]');
+ if(!control)return;
+ const code=control.dataset.scenarioModule;
+ if(control.value)scenarioChoices[code]=control.value;
+ else delete scenarioChoices[code];
+ $('result').querySelectorAll('select[data-scenario-module]').forEach(el=>{
+   if(el.dataset.scenarioModule===code){el.value=control.value;el.closest('tr')?.classList.toggle('whatif-chosen',!!control.value);}
+ });
+ updateScenarioCount();
+ $('scenarioOutput').innerHTML='';
+ $('scenarioError').textContent=Object.keys(scenarioChoices).length?'Choices changed — calculate again to update the projection.':'';
+});
+$('runScenario').onclick=async()=>{
+ const grades={...scenarioChoices};const choices=Object.entries(grades);
+ if(!choices.length){$('scenarioError').textContent='Select at least one What-if grade in the module tables above.';return;}
+ $('scenarioError').textContent='Calculating combined impact…';$('scenarioOutput').innerHTML='';
+ try{
+   const d=await get('students/'+encodeURIComponent(currentRegistration),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({previous_grades:currentPreviousGrades,scenario_grades:grades})});
+   const outcome=d.scenario,base=lastReport;
+   if(!outcome||!base)throw Error('No projected outcome was returned');
+   const row=(name,b,a)=>`<tr><td>${esc(name)}</td><td>${esc(b)}</td><td class="changed-value">${esc(a)}</td></tr>`;
+   const yes=x=>x?'Eligible':'Not eligible';
+   let contents=row('Earned credits',base.earned_credits,outcome.earned_credits)
+      +row('Additional credits needed',base.credit_gap,outcome.credit_gap)
+      +row('Overall GPA',fmt(base.gpa),fmt(outcome.gpa));
+   for(let i=0;i<3;i++)contents+=row(`Level ${i+1} LGPA`,fmt(base.levels[i].lgpa),fmt(outcome.levels[i].lgpa));
+   contents+=row('Compulsory modules remaining',base.compulsory_remaining,outcome.compulsory_remaining)
+      +row('Diploma',yes(base.diploma_eligible),yes(outcome.diploma_eligible))
+      +row('Higher Diploma',yes(base.higher_diploma_eligible),yes(outcome.higher_diploma_eligible))
+      +row('Degree requirements',yes(base.academic_thresholds_met),yes(outcome.academic_thresholds_met));
+   const choicesText=choices.map(([code,grade])=>`${esc(code)} → <strong>${esc(grade)}</strong>`).join(' · ');
+   $('scenarioOutput').innerHTML=`<div class="scenario-results"><p><strong>Combined scenario (${choices.length} ${choices.length===1?'module':'modules'}):</strong></p><p class="scenario-choices">${choicesText}</p><p class="muted">Projection only: official results in Supabase have not changed.</p><div class="tablewrap"><table><thead><tr><th>Requirement</th><th>Current / provisional</th><th>Combined what-if</th></tr></thead><tbody>${contents}</tbody></table></div></div>`;
+   $('scenarioError').textContent='';
+ }catch(e){$('scenarioError').textContent=e.message;}
+};
+$('clearScenario').onclick=()=>{
+ scenarioChoices={};
+ $('result').querySelectorAll('select[data-scenario-module]').forEach(el=>{el.value='';el.closest('tr')?.classList.remove('whatif-chosen');});
+ updateScenarioCount();$('scenarioError').textContent='';$('scenarioOutput').innerHTML='';
+};
+
+refresh();
+</script></body></html>
